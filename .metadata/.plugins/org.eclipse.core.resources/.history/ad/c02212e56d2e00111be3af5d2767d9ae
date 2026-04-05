@@ -1,0 +1,5 @@
+package cert.spring.rsextractor;
+
+public record Student() {
+
+}

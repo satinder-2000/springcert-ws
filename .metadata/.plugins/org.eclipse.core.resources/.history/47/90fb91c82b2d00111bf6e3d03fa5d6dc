@@ -1,0 +1,62 @@
+package com.journaldev.spring.dao;
+
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+
+import com.journaldev.model.Person;
+import com.journaldev.model.PersonMapper;
+
+@Component
+public class PersonDAOImpl implements PersonDAO {
+
+	JdbcTemplate jdbcTemplate;
+
+	private final String SQL_FIND_PERSON = "select * from Person where id = ?";
+	private final String SQL_DELETE_PERSON = "delete from Person where id = ?";
+	private final String SQL_UPDATE_PERSON = "update Person set firstName = ?, lastName = ?, age  = ? where id = ?";
+	private final String SQL_GET_ALL = "select * from Person";
+	private final String SQL_INSERT_PERSON = "insert into Person(firstName, lastName, age) values(?,?,?)";
+
+	@Autowired
+	public PersonDAOImpl(DataSource dataSource) {
+		jdbcTemplate = new JdbcTemplate(dataSource);
+	}
+
+	public Person getPersonById(Integer id) {
+		String query = String.format(SQL_FIND_PERSON, id);
+		PreparedStatement pStmt=null;
+		try {
+			pStmt = jdbcTemplate.getDataSource().getConnection().prepareStatement(SQL_FIND_PERSON);
+			pStmt.setInt(0, id);
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return jdbcTemplate.queryForObject(SQL_FIND_PERSON, new Object[]{id}, new PersonMapper());
+	}
+
+	public List<Person> getAllPersons() {
+		return jdbcTemplate.query(SQL_GET_ALL, new PersonMapper());
+	}
+
+	public boolean deletePerson(Person person) {
+		return jdbcTemplate.update(SQL_DELETE_PERSON, person.getId()) > 0;
+	}
+
+	public boolean updatePerson(Person person) {
+		return jdbcTemplate.update(SQL_UPDATE_PERSON, person.getFirstName(), person.getLastName(), person.getAge(),
+				person.getId()) > 0;
+	}
+
+	public boolean createPerson(Person person) {
+		return jdbcTemplate.update(SQL_INSERT_PERSON, person.getId(), person.getFirstName(), person.getLastName(),
+				person.getAge()) > 0;
+	}
+}

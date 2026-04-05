@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename package &apos;row.callback.RowCallbackDAO&apos; to &apos;row.callback.dao&apos;&#x0A;- Original project: &apos;RowCallbackHandler&apos;&#x0A;- Original element: &apos;RowCallbackHandler/src/main/java/row.callback.RowCallbackDAO&apos;&#x0A;- Renamed element: &apos;RowCallbackHandler/src/main/java/row.callback.dao&apos;&#x0A;- Update references to refactored element&#x0A;- Update textual occurrences in comments and strings" description="Rename package &apos;row.callback.RowCallbackDAO&apos;" flags="589830" hierarchical="false" id="org.eclipse.jdt.ui.rename.package" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;row.callback.RowCallbackDAO" name="row.callback.dao" qualified="false" references="true" stamp="1775215352596" textual="false" version="1.0"/>
+</session>
