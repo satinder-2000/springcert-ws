@@ -1,5 +1,0 @@
-package com.tutorialspoint.dao;
-
-public interface PersonDAO {
-
-}

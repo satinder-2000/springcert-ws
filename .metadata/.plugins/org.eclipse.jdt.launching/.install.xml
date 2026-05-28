@@ -3,5 +3,7 @@
     <entry loc="/home/user/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.linux.x86_64_21.0.10.v20260205-0638/jre" stamp="1773519298897"/>
     <entry loc="/usr/lib/jvm/java-25-openjdk-amd64" stamp="1773500134293"/>
     <entry loc="/usr/lib/jvm/java-17-openjdk-amd64" stamp="1773500012000"/>
+    <entry loc="/usr/lib/jvm/jdk-11.0.30-oracle-x64" stamp="1779014708745"/>
+    <entry loc="/usr/lib/jvm/java-21-openjdk-amd64" stamp="1776003094502"/>
     <entry loc="/home/user/.p2/pool/plugins/org.eclipse.justj.openjdk.hotspot.jre.full.linux.x86_64_21.0.10.v20260205-0638" stamp="1773519298898"/>
 </dirs>
